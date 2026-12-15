@@ -84,9 +84,10 @@ def calculate_average_word_length(text):
     words = extract_words(text)
     if not words:
         return 0
-    # Apostrophes are punctuation, so they don't count toward length.
-    total_letters = sum(len(word.replace("'", "")) for word in words)
-    return total_letters / len(words)
+    else:
+        # Apostrophes are punctuation, so they don't count toward length.
+        total_letters = sum(len(word.replace("'", "")) for word in words)
+        return total_letters / len(words)
 
 
 def count_paragraphs(text):
@@ -111,13 +112,22 @@ def count_sentences(text):
 def main():
     print("=== News Article Text Analysis ===\n")
 
-    search_word = input("Enter a word to count (press Enter for 'apple'): ").strip() or "apple"
-
-    print(f"\nOccurrences of '{search_word}': {count_specific_word(ARTICLE, search_word)}")
     print(f"Most common word: {identify_most_common_word(ARTICLE)}")
     print(f"Average word length: {calculate_average_word_length(ARTICLE):.2f}")
     print(f"Number of paragraphs: {count_paragraphs(ARTICLE)}")
-    print(f"Number of sentences: {count_sentences(ARTICLE)}")
+    print(f"Number of sentences: {count_sentences(ARTICLE)}\n")
+
+    # Keep asking for words to count until the user types 'quit'.
+    search_word = input("Enter a word to count (or 'quit' to exit): ").strip()
+    while search_word.lower() != "quit":
+        if search_word:
+            count = count_specific_word(ARTICLE, search_word)
+            print(f"Occurrences of '{search_word}': {count}\n")
+        else:
+            print("Please enter a word, or type 'quit' to exit.\n")
+        search_word = input("Enter a word to count (or 'quit' to exit): ").strip()
+
+    print("Goodbye!")
 
 
 if __name__ == "__main__":
